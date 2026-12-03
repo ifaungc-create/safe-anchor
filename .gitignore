@@ -1,0 +1,14 @@
+# Dependencies and test output
+tools/node_modules/
+tools/shots/
+
+# Map tiles are large (about 72 MB); rebuild with tools/data/extract.py
+app/tiles/*.pmtiles
+
+# Netlify local state
+.netlify/
+
+# Never commit secrets
+.env
+*.env
+.DS_Store
