@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press shortcuts on the app icon -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="alert" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_alert">
+    <intent android:action="android.intent.action.VIEW" android:data="safeanchor://alert" android:targetPackage="app.safeanchor" android:targetClass="app.safeanchor.MainActivity" />
+  </shortcut>
+  <shortcut android:shortcutId="come" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_come">
+    <intent android:action="android.intent.action.VIEW" android:data="safeanchor://come" android:targetPackage="app.safeanchor" android:targetClass="app.safeanchor.MainActivity" />
+  </shortcut>
+  <shortcut android:shortcutId="out" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_out">
+    <intent android:action="android.intent.action.VIEW" android:data="safeanchor://out" android:targetPackage="app.safeanchor" android:targetClass="app.safeanchor.MainActivity" />
+  </shortcut>
+</shortcuts>

@@ -1,6 +1,6 @@
 // Keeps the app working offline. Map tiles are not cached (they load as needed).
-const V = 'safeanchor-v4';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/assets/css/app.css', '/assets/js/app.js', '/assets/js/i18n.js', '/assets/js/util.js', '/assets/js/map.js', '/assets/js/content.js',
+const V = 'safeanchor-v5';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/assets/css/app.css', '/assets/js/app.js', '/assets/js/i18n.js', '/assets/js/util.js', '/assets/js/map.js', '/assets/js/content.js', '/assets/js/native.js',
   '/assets/vendor/maplibre-gl-csp.js', '/assets/vendor/maplibre-gl-csp-worker.js', '/assets/vendor/maplibre-gl.css', '/assets/vendor/pmtiles.js', '/assets/vendor/qrcode.js',
   '/assets/data/places-v1.json', '/assets/img/mark.svg', '/assets/fonts/archivo-latin-500-normal.woff2', '/assets/fonts/archivo-latin-700-normal.woff2',
   '/assets/fonts/archivo-latin-800-normal.woff2', '/assets/fonts/archivo-latin-900-normal.woff2'];

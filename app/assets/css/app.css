@@ -2,7 +2,7 @@
 @font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(../fonts/archivo-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(../fonts/archivo-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-weight:900;font-display:swap;src:url(../fonts/archivo-latin-900-normal.woff2) format('woff2')}
-:root{--ink:#111;--paper:#fff;--yel:#FFC629;--blue:#0E5FB8;--red:#D8341F;--green:#12804F;--grey:#4A4A4A;--line:3px solid var(--ink);--safe-b:env(safe-area-inset-bottom,0px)}
+:root{--ink:#111;--paper:#fff;--yel:#FFC629;--blue:#0E5FB8;--red:#D8341F;--green:#12804F;--grey:#4A4A4A;--line:3px solid var(--ink);--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#1a1a1a}
 body{font:500 17px/1.45 Archivo,system-ui,sans-serif;color:var(--ink)}
@@ -11,7 +11,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:4px solid var(--blue);outline-offset:2px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 6px;position:relative;z-index:3}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + var(--safe-t)) 18px 6px;position:relative;z-index:3}
 .top .brand{display:flex;align-items:center;gap:8px;font:900 22px Archivo;letter-spacing:.02em;text-decoration:none}
 .top .brand img{width:30px;height:30px}
 .back{display:inline-flex;align-items:center;gap:6px;font:900 18px Archivo;text-transform:uppercase;background:none;border:0;padding:8px 0;cursor:pointer;letter-spacing:.02em}

@@ -2,6 +2,7 @@ import { t, setLang, getLang, APP_NAME } from './i18n.js';
 import { SCENARIOS, NEEDS, DEALS, AREAS } from './content.js';
 import { esc, encodeData, decodeData, normPhone, prettyPhone, smsUrl, mapsLink, directionsLink, uberLink, lyftLink, miles, fmtTime, fmtDate, alertMessage, mini, agoText, STATUS_KINDS, planMessage, nextTime } from './util.js';
 import { makeMap, setPoints, fit } from './map.js';
+import { isNative, LINK_BASE, nativeLocate, haptic, scheduleTimerNotice, cancelTimerNotice, listenForShortcuts } from './native.js';
 
 const VERSION = '0.9 pilot';
 const $app = document.getElementById('app');
@@ -39,9 +40,10 @@ function toast(msg) {
   el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg;
   document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
 }
-function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch { /* not supported */ } }
+function vibrate(p) { if (haptic(Array.isArray(p) ? 'heavy' : 'medium')) return; try { navigator.vibrate && navigator.vibrate(p); } catch { /* not supported */ } }
 
 function locate(timeout = 9000) {
+  if (isNative) return nativeLocate(timeout).then((l) => { if (l) S.loc = l; return l || (S.loc && Date.now() - S.loc.ts < 120000 ? S.loc : null); });
   return new Promise((resolve) => {
     if (!navigator.geolocation) { resolve(null); return; }
     let done = false;
@@ -133,7 +135,7 @@ function parentLink(kind, loc) {
   if (loc) Object.assign(d, { la: +loc.lat.toFixed(5), lo: +loc.lon.toFixed(5), ac: loc.acc });
   if (S.dest) d.d = mini(S.dest);
   if (sp) d.s = mini(sp);
-  return `${location.origin}/#/p/${encodeData(d)}`;
+  return `${LINK_BASE}/#/p/${encodeData(d)}`;
 }
 
 async function sendKind(kind, statusEl) {
@@ -654,7 +656,7 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'code-tell') { const body = t('msg_code_setup', { name: myName() || t('msg_someone'), code: codeWord() }); S.lastMessage = body; openApp(smsUrl(numbersToAlert(), body)); return; }
   if (act === 'home-safe') {
-    store.set('timer', null); clearInterval(S.timerTick);
+    store.set('timer', null); clearInterval(S.timerTick); cancelTimerNotice();
     const body = t('msg_home', { name: myName() || t('msg_someone'), time: fmtTime(Date.now(), getLang()) });
     S.lastMessage = body; render(); openApp(smsUrl(numbersToAlert(), body)); return;
   }
@@ -671,7 +673,7 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'spot-send') {
     const s = spots()[el.dataset.k]; if (!s) return;
-    const link = `${location.origin}/#/agree/${encodeData({ n: myName(), s: mini(s), l: getLang() })}`;
+    const link = `${LINK_BASE}/#/agree/${encodeData({ n: myName(), s: mini(s), l: getLang() })}`;
     const body = t('msg_spot_ask', { name: myName() || t('msg_someone'), spot: s.n + (s.a ? `, ${s.a}` : ''), link });
     S.lastMessage = body; openApp(smsUrl(numbersToAlert(), body)); return;
   }
@@ -693,15 +695,16 @@ document.addEventListener('click', async (e) => {
   if (act === 'timer-start') {
     const min = S.timerMin || 20; const place = (document.getElementById('tw') || {}).value || '';
     const end = Date.now() + min * 60000; store.set('timer', { end, place });
-    try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch { /* ignore */ }
+    if (isNative) scheduleTimerNotice(end, APP_NAME, t('timer_up') + (place ? ` (${place})` : ''));
+    else { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch { /* ignore */ } }
     if ((document.getElementById('ttell') || {}).checked && people().length) {
       const body = t('msg_timer_start', { name: myName() || t('msg_someone'), place: place || '?', eta: fmtTime(end, getLang()) });
       S.lastMessage = body; render(); openApp(smsUrl(numbersToAlert(), body)); return;
     }
     render(); return;
   }
-  if (act === 'timer-safe') { store.set('timer', null); clearInterval(S.timerTick); location.hash = '#/'; return; }
-  if (act === 'timer-cancel') { store.set('timer', null); clearInterval(S.timerTick); render(); return; }
+  if (act === 'timer-safe') { store.set('timer', null); clearInterval(S.timerTick); cancelTimerNotice(); location.hash = '#/'; return; }
+  if (act === 'timer-cancel') { store.set('timer', null); clearInterval(S.timerTick); cancelTimerNotice(); render(); return; }
   if (act === 'report-share') {
     const text = reportText(); const files = S.report.photos;
     try {
@@ -713,7 +716,7 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'report-copy') { copy(reportText()); return; }
   if (act === 'report-text') { openApp(smsUrl(numbersToAlert(), reportText())); return; }
-  if (act === 'wipe') { if (confirm(t('about_delete_q'))) { store.clear(); S.dest = null; toast(t('about_deleted')); location.hash = '#/'; render(); } }
+  if (act === 'wipe') { if (confirm(t('about_delete_q'))) { store.clear(); cancelTimerNotice(); S.dest = null; toast(t('about_deleted')); location.hash = '#/'; render(); } }
 });
 
 document.addEventListener('submit', (e) => {
@@ -735,7 +738,7 @@ document.addEventListener('submit', (e) => {
     }
     if (!list.length) { f.querySelector('#serr').textContent = t('people_bad_phone'); return; }
     f.querySelector('#serr').textContent = '';
-    const link = `${location.origin}/#/join/${encodeData({ n: f.querySelector('#st').value.trim().slice(0, 30), p: list })}`;
+    const link = `${LINK_BASE}/#/join/${encodeData({ n: f.querySelector('#st').value.trim().slice(0, 30), p: list })}`;
     let img = '';
     try { const qr = qrcode(0, 'M'); qr.addData(link); qr.make(); img = qr.createDataURL(6, 2); } catch { /* QR library missing: link still works */ }
     document.getElementById('code').innerHTML = `<h2 class="h-md pad mt2">${esc(t('ps_code_title'))}</h2>${img ? `<div class="qr"><img src="${img}" alt="QR code"></div>` : ''}
@@ -750,7 +753,7 @@ document.addEventListener('submit', (e) => {
     const where = f.querySelector('#pl-where').value.trim();
     const body = planMessage({ t, name: myName(), where, who: f.querySelector('#pl-who').value.trim(), how: t(f.querySelector('#pl-how').value),
       eta: fmtTime(end, getLang()), extra: f.querySelector('#pl-extra').value.trim() });
-    if (f.querySelector('#pl-timer').checked) { store.set('timer', { end, place: where, plan: true }); tickTimer(); }
+    if (f.querySelector('#pl-timer').checked) { store.set('timer', { end, place: where, plan: true }); tickTimer(); if (isNative) scheduleTimerNotice(end, APP_NAME, t('timer_up') + (where ? ` (${where})` : '')); }
     S.lastMessage = body; location.hash = '#/out'; openApp(smsUrl(numbersToAlert(), body)); return;
   }
   if (f.id === 'rform') {
@@ -787,5 +790,6 @@ window.addEventListener('online', () => { if (location.hash.startsWith('#/places
 window.addEventListener('offline', () => { if (location.hash.startsWith('#/places') || location.hash === '' || location.hash === '#/') render(); });
 if (store.get('timer', null)) tickTimer();
 render();
+listenForShortcuts((h) => { location.hash = h; });
 
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if (!isNative && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});

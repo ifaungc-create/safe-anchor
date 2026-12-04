@@ -29,6 +29,9 @@ This repository is private. Do not make it public.
 - `tools/` local test server, unit tests and end-to-end tests.
 - `tools/data/` scripts that built the place list from Overture Maps (release 2026-11-18.0) and the map tile extract.
 - `design/logos/` logo files (Safe Anchor "Held", Center "Circle of Three" in Desert Sand).
+- `ios/` and `android/` the iPhone and Android apps (Capacitor 8). They run the same web app from `app/`, bundled inside the phone app, with the map working offline.
+- `app/assets/js/native.js` phone-only features: the phone's own location prompt, haptics, a check-in timer notification that fires even when the app is closed, and long-press icon shortcuts. On the website none of it runs.
+- `scripts/build-native.mjs` copies `app/` into `www/` for the phone apps and joins the map parts. `www/` is generated and never committed.
 
 ## Run and test locally
 
@@ -39,6 +42,24 @@ node server.js ../app 8790        # serves the app at http://localhost:8790
 node test/unit.mjs ../app         # unit tests
 node test/e2e.js                  # end-to-end tests (needs the server running and Playwright)
 ```
+
+## Phone apps (iPhone and Android)
+
+App id `app.safeanchor`, name Safe Anchor. Needs Node 22 or newer and, for iPhone, Xcode on a Mac.
+
+```
+npm install
+npm run sync                     # build www/ and copy it into ios/ and android/
+npx cap open ios                 # opens Xcode; pick a simulator or phone and press Run
+npx cap open android             # opens Android Studio
+```
+
+- Run `npm run sync` after every change in `app/`, or the phone apps keep the old files.
+- iPhone uses Swift Package Manager (no CocoaPods). Long-press icon shortcuts are handled in `ios/App/App/SceneDelegate.swift`.
+- Android: `TileWebViewClient.java` serves the offline map file with correct byte ranges, because Capacitor's own Android server answers range requests from byte 0, which breaks the map. The map file is stored uncompressed in the APK (`noCompress 'pmtiles'` in `android/app/build.gradle`). Keep both.
+- Parent links sent from the phone apps always use https://safeanchor.app, never the app's internal address.
+- Signing keys and store accounts belong to C4I. Never commit keys, keystores or passwords.
+- Keep this repository out of iCloud-synced folders (Documents, Desktop). iCloud makes copies named like `file 2.js` that break the Android build.
 
 ## Deploy
 
@@ -56,4 +77,4 @@ Netlify project `c4i-peace-app` (primary domain safeanchor.app) is linked to thi
 - Expert review of Going Out content (dating and sexual assault, overdose steps, NC law wording).
 - Real-phone tests of group text links and the Lyft link (iPhone and Android).
 - Trademark clearance for "Safe Anchor".
-- Native iPhone and Android app (see plan in the C4I project notes).
+- Phone apps: real-phone tests (Android map, text links, timer notification, icon shortcuts), store listings, privacy policy page, signing and release builds (see plan in the C4I project notes).

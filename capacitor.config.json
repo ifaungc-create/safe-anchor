@@ -1,0 +1,22 @@
+{
+  "appId": "app.safeanchor",
+  "appName": "Safe Anchor",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FFFFFF"
+  },
+  "android": {
+    "backgroundColor": "#FFFFFF"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#FFC629",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#D8341F"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Safe Anchor</string>
+    <string name="title_activity_main">Safe Anchor</string>
+    <string name="package_name">app.safeanchor</string>
+    <string name="custom_url_scheme">app.safeanchor</string>
+    <string name="sc_alert">Alert my people</string>
+    <string name="sc_come">Come get me</string>
+    <string name="sc_out">Going out</string>
+</resources>

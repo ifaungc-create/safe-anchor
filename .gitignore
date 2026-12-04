@@ -12,3 +12,15 @@ app/tiles/*.pmtiles
 .env
 *.env
 .DS_Store
+
+# Native app build output and dependencies
+www/
+node_modules/
+android/.gradle/
+android/app/build/
+android/build/
+ios/App/build/
+ios/DerivedData/
+
+# local scratch, never commit
+.transfer/
