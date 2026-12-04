@@ -1,0 +1,6 @@
+# Netlify build for Safe Anchor (safeanchor.app).
+# Runs the unit tests, then rebuilds the map tile file from its 20 MB parts
+# (GitHub's web upload limit is 25 MB per file). The build stops if any test fails.
+[build]
+  publish = "app"
+  command = "node tools/test/unit.mjs app && cat app/tiles/parts/triangle-v1.pmtiles.part* > app/tiles/triangle-v1.pmtiles && rm -rf app/tiles/parts"
