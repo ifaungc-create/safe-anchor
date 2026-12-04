@@ -134,7 +134,7 @@ export const STRINGS = {
     guide_setup_btn: 'Make a code for my teen',
     // about
     about_title: 'About', about_body: '{app} is made by the C4I Center for Conflict Resolution and Peace, a program of C4I Veteran Services Corp., a 501(c)(3) nonprofit in Durham, North Carolina.',
-    about_privacy_t: 'Privacy', about_privacy: 'This app does not use accounts, ads or trackers. We do not receive your location, your contacts or what you write. Anything you save stays on this phone.',
+    about_privacy_t: 'Privacy', about_privacy: 'This app does not use accounts, ads or trackers. We do not receive your location, your contacts or what you write. Anything you save stays on this phone.', about_policy: 'Read the full privacy policy',
     about_data_t: 'Map and places', about_data: 'Map data from OpenStreetMap contributors, through Protomaps. Places from Overture Maps Foundation. Exchange zones are from the police department pages linked on each one. Places can change, so call ahead when you can.',
     about_delete: 'Delete everything on this phone', about_deleted: 'Deleted.', about_delete_q: 'Delete your people, meeting spots and settings from this phone?',
     about_pilot: 'Version {v}', about_age: 'For ages 13 and older.', about_website: 'Visit the Center',
@@ -308,7 +308,7 @@ export const STRINGS = {
     guide_6_t: 'Privacidad', guide_6_b: 'No recopilamos nombres, números ni ubicaciones. Los mensajes van directo del teléfono de tu hijo o hija al tuyo.',
     guide_setup_btn: 'Crear un código para mi hijo o hija',
     about_title: 'Acerca de', about_body: '{app} es una creación del C4I Center for Conflict Resolution and Peace, un programa de C4I Veteran Services Corp., una organización sin fines de lucro 501(c)(3) en Durham, Carolina del Norte.',
-    about_privacy_t: 'Privacidad', about_privacy: 'Esta app no usa cuentas, anuncios ni rastreadores. No recibimos tu ubicación, tus contactos ni lo que escribes. Lo que guardes se queda en este teléfono.',
+    about_privacy_t: 'Privacidad', about_privacy: 'Esta app no usa cuentas, anuncios ni rastreadores. No recibimos tu ubicación, tus contactos ni lo que escribes. Lo que guardes se queda en este teléfono.', about_policy: 'Lee la política de privacidad completa',
     about_data_t: 'Mapa y lugares', about_data: 'Datos del mapa de colaboradores de OpenStreetMap, a través de Protomaps. Lugares de Overture Maps Foundation. Las zonas de intercambio vienen de las páginas de policía enlazadas en cada una. Los lugares pueden cambiar; llama antes cuando puedas.',
     about_delete: 'Borrar todo en este teléfono', about_deleted: 'Borrado.', about_delete_q: '¿Borrar tu gente, puntos de encuentro y ajustes de este teléfono?',
     about_pilot: 'Versión {v}', about_age: 'Para personas de 13 años o más.', about_website: 'Visitar el Center',

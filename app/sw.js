@@ -9,7 +9,7 @@ self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) =
 self.addEventListener('fetch', (e) => {
   const r = e.request; const u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range') || u.pathname.startsWith('/tiles/')) return;
-  if (r.mode === 'navigate') { e.respondWith(fetch(r).then((res) => { const c = res.clone(); caches.open(V).then((ca) => ca.put('/index.html', c)); return res; }).catch(() => caches.match('/index.html'))); return; }
+  if (r.mode === 'navigate') { const home = u.pathname === '/' || u.pathname === '/index.html'; e.respondWith(fetch(r).then((res) => { if (home && res.ok) { const c = res.clone(); caches.open(V).then((ca) => ca.put('/index.html', c)); } return res; }).catch(() => caches.match(home ? '/index.html' : r).then((hit) => hit || caches.match('/index.html')))); return; }
   e.respondWith(caches.match(r).then((hit) => {
     const net = fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(V).then((ca) => ca.put(r, c)); } return res; }).catch(() => hit);
     return hit || net;

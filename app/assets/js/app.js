@@ -591,7 +591,7 @@ views.guide = () => `${top({ title: t('tile_guide') })}<h1 class="h-lg">${esc(t(
 
 views.about = () => `${top({ title: t('about_title') })}<h1 class="h-lg">${esc(APP_NAME)}</h1>
   <div class="pad guide"><p>${esc(t('about_body', { app: APP_NAME }))}</p><p class="note">${esc(t('about_age'))} ${esc(t('about_pilot', { v: VERSION }))}</p>
-  <h2>${esc(t('about_privacy_t'))}</h2><p>${esc(t('about_privacy'))}</p>
+  <h2>${esc(t('about_privacy_t'))}</h2><p>${esc(t('about_privacy'))}</p><p><a href="/privacy/${getLang() === 'es' ? '#es' : ''}">${esc(t('about_policy'))}</a></p>
   <h2>${esc(t('about_data_t'))}</h2><p>${esc(t('about_data'))}</p></div>
   <div class="dock clear stack mt2"><a class="btn" href="${SITE}" target="_blank" rel="noopener">${esc(t('about_website'))}</a><button class="btn r" data-act="wipe">${esc(t('about_delete'))}</button></div>`;
 
