@@ -2,7 +2,7 @@
 
 Teen safety and conflict app from the C4I Center for Conflict Resolution and Peace, a program of C4I Veteran Services Corp. Live at https://safeanchor.app.
 
-This repository is private. Do not make it public.
+Open source under the Apache License 2.0 (see LICENSE and NOTICE). The name "Safe Anchor" and the Held logo are not part of the license (see TRADEMARKS.md).
 
 ## What it does
 
@@ -71,6 +71,13 @@ Netlify project `c4i-peace-app` (primary domain safeanchor.app) is linked to thi
 - Places: Overture Maps Foundation. Police exchange zones from each police department's own pages.
 - Hotlines (verified on official pages Dec 3, 2026): love is respect 1-866-331-9474, text LOVEIS to 22522; RAINN 800-656-HOPE, text HOPE to 64673; 988; Crisis Text Line (HOME or HOLA to 741741).
 - Libraries: MapLibre GL JS, PMTiles, qrcode-generator. Font: Archivo (SIL Open Font License).
+
+## License
+
+- Code: Apache License 2.0, Copyright 2026 C4I Veteran Services Corp. See LICENSE.
+- Third-party code, the font, the map data (OpenStreetMap, ODbL) and the place data (Overture Maps): see NOTICE.
+- Name and logo: see TRADEMARKS.md.
+- Security or privacy problems: see SECURITY.md. How to help: see CONTRIBUTING.md.
 
 ## Open items
 

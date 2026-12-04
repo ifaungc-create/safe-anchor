@@ -22,5 +22,6 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.3"
-  }
+  },
+  "license": "Apache-2.0"
 }

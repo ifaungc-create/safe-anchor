@@ -1,0 +1,51 @@
+Safe Anchor
+Copyright 2026 C4I Veteran Services Corp
+
+This product is developed by the C4I Center for Conflict Resolution and Peace,
+a program of C4I Veteran Services Corp, a North Carolina nonprofit
+corporation. The Safe Anchor source code is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+The name "Safe Anchor", the Safe Anchor "Held" logo and the C4I names and logos
+are not licensed under the Apache License. See TRADEMARKS.md.
+
+------------------------------------------------------------------------------
+Third-party software and data included in this repository
+------------------------------------------------------------------------------
+
+MapLibre GL JS 5.6.0 (app/assets/vendor/maplibre-gl-*)
+  Copyright (c) 2023, MapLibre contributors. BSD 3-Clause License.
+  Full text: app/assets/vendor/maplibre-LICENSE.txt
+
+PMTiles 4.3.0 (app/assets/vendor/pmtiles.js)
+  Copyright Protomaps LLC. BSD 3-Clause License.
+  https://github.com/protomaps/PMTiles
+
+QR Code Generator for JavaScript 1.4.4 (app/assets/vendor/qrcode.js)
+  Copyright (c) 2009 Kazuhiko Arase. MIT License.
+  The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+
+Archivo font (app/assets/fonts/)
+  Copyright 2020 The Archivo Project Authors
+  (https://github.com/Omnibus-Type/Archivo).
+  SIL Open Font License, Version 1.1. Full text: app/assets/fonts/OFL.txt
+
+Capacitor (iPhone and Android app shell, installed with npm)
+  Copyright Ionic. MIT License. https://capacitorjs.com
+
+Map data (app/tiles/parts/, the map file triangle-v1.pmtiles)
+  (c) OpenStreetMap contributors, through Protomaps.
+  OpenStreetMap data is available under the Open Database License (ODbL)
+  1.0: https://www.openstreetmap.org/copyright
+  The map file is a derivative of OpenStreetMap data and is made available
+  under the ODbL, not the Apache License.
+
+Place data (app/assets/data/places-v1.json)
+  Built from Overture Maps Foundation Places, release 2026-11-18.0
+  (https://overturemaps.org). Overture Places data is published under the
+  Community Data License Agreement Permissive 2.0 (CDLA-Permissive-2.0),
+  the Apache License 2.0 and CC0 1.0, depending on the source.
+  Places sourced from Foursquare: Copyright 2024 Foursquare Labs, Inc.
+  All rights reserved. Licensed under the Apache License, Version 2.0.
+  Police exchange zone details were gathered from each police department's
+  own public pages.
