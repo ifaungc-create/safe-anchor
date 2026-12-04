@@ -77,7 +77,12 @@ function top({ back = true, boxed = false, title = '', light = false } = {}) {
 }
 function offlineBar() { return navigator.onLine ? '' : `<div class="offline" role="status">${esc(t('offline'))}</div>`; }
 
-function destroyMap() { if (S.map) { try { S.map.remove(); } catch { /* ignore */ } S.map = null; } }
+// Remove the map. If it is still loading, wait until it finishes so no half-finished request is cancelled.
+function destroyMap() {
+  const m = S.map; S.map = null; if (!m) return;
+  const drop = () => { try { m.remove(); } catch { /* ignore */ } };
+  if (m.loaded()) drop(); else { m.once('load', drop); setTimeout(drop, 15000); }
+}
 
 // ---------- views ----------
 const views = {};
@@ -540,7 +545,7 @@ views.dating = () => `${top({ title: t('out_title') })}<h1 class="h-lg">${esc(t(
 function parentMap(points) {
   const el = document.getElementById('map'); if (!el || !points.length) return;
   S.map = makeMap(el, { center: points[0], zoom: 14 });
-  if (S.map) { setPoints(S.map, 'pp', points); S.map.once('load', () => fit(S.map, points, 15)); }
+  if (S.map) { setPoints(S.map, 'pp', points); S.map.once('load', () => fit(S.map, points, 16)); }
 }
 views.p = (data) => {
   const d = decodeData(data);
@@ -554,7 +559,7 @@ views.p = (data) => {
   if (d.d) S.parentPts.push({ k: 'dest', lat: d.d.la, lon: d.d.lo });
   if (d.s) S.parentPts.push({ k: 'spot', lat: d.s.la, lon: d.s.lo });
   return `${has || d.d || d.s ? `<div class="map tall" id="map" role="region" aria-label="${esc(t('map_label_p'))}"></div>` : ''}
-  <div style="position:absolute;top:0;left:0;right:0">${top({ back: false })}</div>
+  <div class="over-map">${top({ back: false })}</div>
   <div class="pad mt"><span class="kick">${esc(t('p_parent_view'))} · ${esc(fmtTime(d.t || Date.now(), getLang()))}</span>
   <h1 class="h-md" style="font-size:28px;margin-top:6px;${d.k === 'arrived' ? '' : 'color:var(--red)'}">${esc(title)}</h1>
   ${has ? `<div class="rowx"><span>${esc(t('p_located', { ago: agoText(t, Date.now() - (d.t || Date.now())) }))}<small>${d.ac ? esc(t('p_accuracy', { m: d.ac })) : ''}</small></span></div>` : `<p class="note">${esc(t('p_no_location'))}</p>`}

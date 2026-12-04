@@ -30,6 +30,20 @@ Archivo font (app/assets/fonts/)
   (https://github.com/Omnibus-Type/Archivo).
   SIL Open Font License, Version 1.1. Full text: app/assets/fonts/OFL.txt
 
+Map style (app/assets/js/map-style.js)
+  Generated with @protomaps/basemaps 5.7.2, flavor "light".
+  Copyright Protomaps LLC. BSD 3-Clause License.
+  https://github.com/protomaps/basemaps
+
+Map label fonts (app/assets/map/fonts/)
+  Noto Sans. Copyright 2022 The Noto Project Authors (https://github.com/notofonts).
+  SIL Open Font License, Version 1.1. Full text: app/assets/map/fonts/OFL.txt
+  Font glyph files from https://github.com/protomaps/basemaps-assets
+
+Map icons (app/assets/map/sprites/)
+  From https://github.com/protomaps/basemaps-assets, derived from tangrams/icons.
+  Copyright (c) 2017 Mapzen. MIT License. Full text: app/assets/map/sprites/LICENSE.md
+
 Capacitor (iPhone and Android app shell, installed with npm)
   Copyright Ionic. MIT License. https://capacitorjs.com
 

@@ -28,6 +28,7 @@ Open source under the Apache License 2.0 (see LICENSE and NOTICE). The name "Saf
 - `netlify.toml` the Netlify build: runs the unit tests, then joins the map parts. If a test fails, nothing is published.
 - `tools/` local test server, unit tests and end-to-end tests.
 - `tools/data/` scripts that built the place list from Overture Maps (release 2026-11-18.0) and the map tile extract.
+- `app/assets/map/` map fonts and icons, and `app/assets/js/map-style.js` the map style (streets, street names, buildings, places and points of interest). Rebuild with `sh tools/data/get-map-assets.sh` and `node tools/data/gen-map-style.mjs <@protomaps/basemaps package folder>`. All self-hosted, so no map company sees where anyone looks.
 - `design/logos/` logo files (Safe Anchor "Held", Center "Circle of Three" in Desert Sand).
 - `ios/` and `android/` the iPhone and Android apps (Capacitor 8). They run the same web app from `app/`, bundled inside the phone app, with the map working offline.
 - `app/assets/js/native.js` phone-only features: the phone's own location prompt, haptics, a check-in timer notification that fires even when the app is closed, and long-press icon shortcuts. On the website none of it runs.
