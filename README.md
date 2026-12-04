@@ -24,7 +24,8 @@ This repository is private. Do not make it public.
 ## Layout
 
 - `app/` the web app (static files, no build step). Deployed to Netlify project `c4i-peace-app`.
-- `app/tiles/` map tiles. The file `triangle-v1.pmtiles` (about 72 MB) is not in this repository; rebuild it with `tools/data/extract.py` (Protomaps OpenStreetMap v4 extract for the Triangle area).
+- `app/tiles/parts/` the map tile file `triangle-v1.pmtiles` (about 72 MB) split into 20 MB parts, because GitHub's web upload limit is 25 MB per file. The Netlify build joins them back into `app/tiles/triangle-v1.pmtiles`. To rebuild the map from scratch, use `tools/data/extract.py` (Protomaps OpenStreetMap v4 extract for the Triangle area), then split it with `split -b 20m -d -a 2 triangle-v1.pmtiles triangle-v1.pmtiles.part`.
+- `netlify.toml` the Netlify build: runs the unit tests, then joins the map parts. If a test fails, nothing is published.
 - `tools/` local test server, unit tests and end-to-end tests.
 - `tools/data/` scripts that built the place list from Overture Maps (release 2026-11-18.0) and the map tile extract.
 - `design/logos/` logo files (Safe Anchor "Held", Center "Circle of Three" in Desert Sand).
@@ -41,7 +42,7 @@ node test/e2e.js                  # end-to-end tests (needs the server running a
 
 ## Deploy
 
-Deploys go to Netlify project `c4i-peace-app` (primary domain safeanchor.app). Only deploy after Donnell says "deploy". Record every deploy in AGENT-STATUS.md in the c4i-agent-status repository the same day. Bump the service worker version in `app/sw.js` on every release.
+Netlify project `c4i-peace-app` (primary domain safeanchor.app) is linked to this repository. Every commit to `main` builds and publishes automatically if the unit tests pass. Only commit to `main` when the change is ready to go live; Donnell approves every release. Record every deploy in AGENT-STATUS.md in the c4i-agent-status repository the same day. Bump the service worker version in `app/sw.js` on every release.
 
 ## Data sources and credits
 
