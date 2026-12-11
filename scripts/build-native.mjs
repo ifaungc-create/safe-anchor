@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const src = path.join(root, 'app');
 const out = path.join(root, 'www');
-const WEB_ONLY = new Set(['_headers', '_redirects', 'netlify.toml', 'robots.txt', '404.html', 'sw.js']);
+const WEB_ONLY = new Set(['_headers', '_redirects', 'netlify.toml', 'robots.txt', 'sitemap.xml', '404.html', 'sw.js']);
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, {
